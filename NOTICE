@@ -1,0 +1,23 @@
+本项目衍生自 garyshare/epg_merge_filter
+https://github.com/garyshare/epg_merge_filter
+
+原项目版权归 epg_merge_filter 作者所有，按 Apache License 2.0 授权（全文见 LICENSE）。
+本副本按 Apache-2.0 第 4 条要求保留原许可与署名，并在此说明所做修改。
+
+本副本相对原项目的修改：
+
+1. .github/workflows/epg.yml
+   - M3U_URL 增加默认值：未设置 Secret 时，自动读取本仓库的 news_ids.m3u
+   - 新增 concurrency 块，避免上一次未跑完时下一次启动并互相覆盖 latest 标签
+   - 更新注释中的发布地址为占位符形式
+
+2. 新增 news_ids.m3u
+   - 仅含频道的 tvg-id / tvg-name / tvg-logo 以及 EPG 上游地址列表
+   - 不含任何播放地址或账号标识，可安全公开
+
+3. README.md 改写为中文使用说明
+
+未修改的文件：scripts/epg.py、requirements.txt、LICENSE、.gitignore、
+.github/workflows/keepalive.yml、.github/workflows/cleanup.yml
+
+其中 scripts/epg.py 生成的 XML 内 generator-info-url 仍指向原项目地址，作为署名保留。
